@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthLab", "AuthLab\AuthLab.csproj", "{E145BA37-991A-4EE4-BE1B-DD89CF7B9811}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		01-PlainPassword.md = 01-PlainPassword.md
+		02-Hashing.md = 02-Hashing.md
+		03-Salt.md = 03-Salt.md
+		04-PBKDF2.md = 04-PBKDF2.md
+		05-ASP.NET-Identity.md = 05-ASP.NET-Identity.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E145BA37-991A-4EE4-BE1B-DD89CF7B9811}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E145BA37-991A-4EE4-BE1B-DD89CF7B9811}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E145BA37-991A-4EE4-BE1B-DD89CF7B9811}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E145BA37-991A-4EE4-BE1B-DD89CF7B9811}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1C44DDC4-21BF-4247-8541-A45F51C1065A}
+	EndGlobalSection
+EndGlobal
