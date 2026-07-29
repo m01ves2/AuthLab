@@ -13,5 +13,14 @@
         {
             return _users.FirstOrDefault(x => x.Login == login);
         }
+
+        public void PrintUsers()
+        {
+            Console.WriteLine("Repository: ");
+            foreach (var item in _users) {
+                Console.WriteLine("Login: " + item.Login);
+                Console.WriteLine("PasswordHash: " + item.PasswordHash);
+            }
+        }
     }
 }
