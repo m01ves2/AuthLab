@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 
 namespace PlainPassword
@@ -7,16 +8,29 @@ namespace PlainPassword
     {
         public static void Main(string[] args)
         {
-            var repository = new UserRepository();
-            var authService = new AuthService(repository);
+            var hasher = new PasswordHasher();
 
-            SHA256 mySHA256 = SHA256.Create();
-            byte[] hashValue = mySHA256.ComputeHash(new Str());
-            Console.WriteLine(hash.Length);
+            var user = new User
+            {
+                Login = "ivan",
+                PasswordHash = hasher.Hash("qwerty")
+            };
 
-            authService.Register("ivan", "12345");
-            Console.WriteLine(authService.Login("ivan", "12345"));
-            Console.WriteLine(authService.Login("ivan", "wrong"));
+            Console.WriteLine(CheckPassword(user, "qwer"));
+
+            //var hash1 = hasher.Hash("password123");
+            //var hash2 = hasher.Hash("password123");
+            //var hash3 = hasher.Hash("password124");
+
+            //Console.WriteLine(hash1);
+            //Console.WriteLine(hash2);
+            //Console.WriteLine(hash3);
+        }
+
+        public static bool CheckPassword(User user, string password)
+        {
+            var hasher = new PasswordHasher();
+            return user.PasswordHash == hasher.Hash(password);
         }
     }
 }

@@ -3,21 +3,28 @@
     public class AuthService
     {
         private readonly UserRepository _repository;
+        private readonly PasswordHasher _hasher;
 
-        public AuthService(UserRepository repository)
+        public AuthService(UserRepository repository, PasswordHasher hasher)
         {
             _repository = repository;
+            _hasher = hasher;
         }
 
-        public void Register(string login, string password)
+        public User Register(string login, string password)
         {
+            if (_repository.Find(login) != null) {
+                throw new InvalidOperationException("User already exists.");
+            }
+
             var user = new User
             {
                 Login = login,
-                Password = password
+                PasswordHash = _hasher.Hash(password)
             };
 
             _repository.Add(user);
+            return user;
         }
 
 
@@ -29,7 +36,7 @@
                 return false;
             }
 
-            return user.Password == password;
+            return _hasher.Verify(password, user.PasswordHash);
         }
     }
 }
