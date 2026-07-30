@@ -5,11 +5,16 @@ namespace PlainPassword
 {
     public class PasswordHasher
     {
+        private const int SaltSize = 16;
+        private const int HashSize = 32;
+        private const int Iterations = 100_000;
+
         public string Hash(string password, string salt)
         {
-            byte[] bytes = Encoding.UTF8.GetBytes(password + salt);
+            byte[] passwordBytes = Encoding.UTF8.GetBytes(password);
+            byte[] saltBytes = Encoding.UTF8.GetBytes(salt);
 
-            byte[] hash = SHA256.HashData(bytes);
+            byte[] hash = Rfc2898DeriveBytes.Pbkdf2(passwordBytes, saltBytes, Iterations, HashAlgorithmName.SHA256, HashSize);
 
             return Convert.ToHexString(hash);
         }
@@ -27,7 +32,7 @@ namespace PlainPassword
 
         public string GenerateSalt()
         {
-            byte[] salt = RandomNumberGenerator.GetBytes(16);
+            byte[] salt = RandomNumberGenerator.GetBytes(SaltSize);
             return Convert.ToHexString(salt);
         }
     }
