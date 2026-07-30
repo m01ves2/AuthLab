@@ -17,10 +17,13 @@
                 throw new InvalidOperationException("User already exists.");
             }
 
+            var salt = _hasher.GenerateSalt();
+
             var user = new User
             {
                 Login = login,
-                PasswordHash = _hasher.Hash(password)
+                Salt = salt,
+                PasswordHash = _hasher.Hash(password, salt)
             };
 
             _repository.Add(user);
@@ -36,7 +39,7 @@
                 return false;
             }
 
-            return _hasher.Verify(password, user.PasswordHash);
+            return _hasher.Verify(password, user.Salt, user.PasswordHash);
         }
     }
 }

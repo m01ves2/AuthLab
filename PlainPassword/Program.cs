@@ -12,9 +12,10 @@ namespace PlainPassword
             var hasher = new PasswordHasher();
 
             var authService = new AuthService(repo, hasher);
-            authService.Register("ivan", "12345");
-            Console.WriteLine(authService.Login("ivan", "12345"));
-            Console.WriteLine(authService.Login("ivan", "querty"));
+            authService.Register("ivan", "password123");
+            authService.Register("petr", "password123");
+            //Console.WriteLine(authService.Login("ivan", "12345"));
+            //Console.WriteLine(authService.Login("ivan", "querty"));
 
             repo.PrintUsers();
         }
