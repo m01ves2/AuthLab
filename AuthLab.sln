@@ -3,16 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
-	ProjectSection(SolutionItems) = preProject
-		01-PlainPassword.md = 01-PlainPassword.md
-		02-Hashing.md = 02-Hashing.md
-		03-Salt.md = 03-Salt.md
-		04-PBKDF2.md = 04-PBKDF2.md
-		05-ASP.NET-Identity.md = 05-ASP.NET-Identity.md
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlainPassword", "PlainPassword\PlainPassword.csproj", "{FF715C24-FAB8-43A1-97B8-2ECFC50168F2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityLab", "IdentityLab\IdentityLab.csproj", "{EF6D8B93-F011-42A0-9198-87C62772309C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,6 +17,10 @@ Global
 		{FF715C24-FAB8-43A1-97B8-2ECFC50168F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FF715C24-FAB8-43A1-97B8-2ECFC50168F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FF715C24-FAB8-43A1-97B8-2ECFC50168F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF6D8B93-F011-42A0-9198-87C62772309C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF6D8B93-F011-42A0-9198-87C62772309C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF6D8B93-F011-42A0-9198-87C62772309C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF6D8B93-F011-42A0-9198-87C62772309C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
